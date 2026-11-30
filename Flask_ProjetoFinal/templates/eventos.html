@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marcação de Eventos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3efe3;
+            color: #344b50;
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        h1, h2 {
+            color: #52796f;
+        }
+
+        .formulario {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input, textarea, button {
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #d8ded7;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #42677b;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #345365;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border-bottom: 1px solid lightgray;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #78958a;
+            color: white;
+        }
+
+        .voltar {
+            display: block;
+            margin-top: 25px;
+            color: #42677b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Marcação de Eventos</h1>
+
+    <div class="formulario">
+
+        <h2>Registar Evento</h2>
+
+        <form action="/eventos/" method="POST">
+
+            <input
+                type="text"
+                name="nome"
+                placeholder="Nome do evento *"
+                required
+            >
+
+            <input
+                type="date"
+                name="data"
+                required
+            >
+
+            <input
+                type="text"
+                name="local"
+                placeholder="Local"
+                required
+            >
+
+            <textarea
+                name="descricao"
+                rows="3"
+                placeholder="Descrição do evento"
+            ></textarea>
+
+            <input
+                type="number"
+                name="preco_geral"
+                placeholder="Preço do bilhete (€)"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">Registar Evento</button>
+
+        </form>
+
+    </div>
+
+    <h2>Eventos Registados</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Nº</th>
+                <th>Nome</th>
+                <th>Data</th>
+                <th>Local</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for evento in eventos %}
+
+            <tr>
+                <td>{{ evento[0] }}</td>
+                <td>{{ evento[1] }}</td>
+                <td>{{ evento[3] }}</td>
+                <td>{{ evento[4] }}</td>
+                <td>{{ evento[2] }}</td>
+                <td>{{ evento[5] }} €</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a class="voltar" href="/">Voltar ao início</a>
+
+</body>
+</html>

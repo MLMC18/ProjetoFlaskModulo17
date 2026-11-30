@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Câmara Municipal - Início</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <div class="jumbotron text-center">
+        <h1>Eventos da Câmara Municipal</h1>
+        <p>Visitante</p>
+
+        <a href="/">Início</a> |
+        <a href="/eventos/">Eventos</a> |
+        <a href="/clientes/">Clientes</a> |
+        <a href="/login">Login</a> |
+        <a href="/registo">Registo</a>
+    </div>
+
+    <div class="container">
+        <div class="row">
+
+            {% if eventos %}
+
+                {% for evento in eventos %}
+
+                <div class="col-sm-4">
+
+                    <h3>{{ evento['nome'] }}</h3>
+
+                    <p>
+                        {{ evento['data'] }} |
+                        {{ evento['local'] }} |
+                        {{ evento['preco_geral'] }} €
+                    </p>
+
+                    <a class="btn btn-success btn-sm"
+                       href="/vendas/comprar/{{ evento['id'] }}">
+                        Bilheteira
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="col-sm-12">
+                    <p>Ainda não existem eventos registados.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

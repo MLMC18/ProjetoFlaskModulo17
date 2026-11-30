@@ -1,0 +1,79 @@
+body {
+    background-color: #f4f6f9;
+    color: #222222;
+}
+
+.jumbotron {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    margin-bottom: 25px;
+}
+
+.jumbotron h1 {
+    font-size: 30px;
+    margin-top: 0;
+    color: #1f4e78;
+}
+
+.jumbotron p {
+    color: #666666;
+    margin-bottom: 12px;
+}
+
+.jumbotron a {
+    font-weight: 500;
+    color: #1f4e78;
+    margin: 0 4px;
+}
+
+.jumbotron a:hover {
+    text-decoration: underline;
+}
+
+.container .col-sm-4,
+.well,
+.panel {
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+.container .col-sm-4 {
+    border: 1px solid #e0e0e0;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.container .col-sm-4 h3 {
+    margin-top: 0;
+    color: #1f4e78;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #1f4e78;
+    border-color: #1f4e78;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #163a59;
+    border-color: #163a59;
+}
+
+.table {
+    background-color: #ffffff;
+}
+
+.table th {
+    background-color: #eef2f6;
+}
+
+.lugar-btn {
+    margin: 3px;
+    min-width: 65px;
+}

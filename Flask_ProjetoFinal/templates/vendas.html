@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Câmara Municipal - Vendas</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="jumbotron text-center">
+        <h1>Eventos da Câmara Municipal</h1>
+        <p>Visitante</p>
+        <a href="/">Início</a> |
+        <a href="/eventos/">Eventos</a> |
+        <a href="/clientes/">Clientes</a> |
+        <a href="/vendas/">Vendas</a> |
+        <a href="/login">Login</a> |
+        <a href="/registo">Registo</a>
+    </div>
+
+    <div class="container">
+        <h3>Vendas de Bilhetes</h3>
+
+        <form method="GET" action="/vendas/" class="form-inline" style="margin-bottom: 20px;">
+            <div class="form-group">
+                <label>Evento</label>
+                <select name="evento_id" class="form-control">
+                    <option value="">Todos os eventos</option>
+                    <option value="1">Feira de Natal</option>
+                    <option value="2">Fogos de Artificio - Ano Novo</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a href="/vendas/1" class="btn btn-success">Bilheteira</a>
+        </form>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Evento</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Fatura</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#1</td>
+                    <td>20-11-2026 a 31-12-2026</td>
+                    <td>João Santos</td>
+                    <td>Feira de Natal</td>
+                    <td>3 €</td>
+                    <td>paga</td>
+                    <td><a href="/fatura/1" class="btn btn-default btn-xs">Ver Fatura</a></td>
+                </tr>
+                <tr>
+                    <td>#2</td>
+                    <td>31-12-2026 a 01-01-2027</td>
+                    <td>Maria Silva</td>
+                    <td>Fogos de Artificio - Ano Novo</td>
+                    <td>15 €</td>
+                    <td>paga</td>
+                    <td><a href="/fatura/2" class="btn btn-default btn-xs">Ver Fatura</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

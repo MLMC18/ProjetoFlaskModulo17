@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Comprar Bilhete</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3efe3;
+            color: #344b50;
+            margin: 0;
+        }
+
+        header {
+            background-color: #78958a;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #52796f;
+            text-align: center;
+        }
+
+        .evento {
+            background-color: #f3efe3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d8ded7;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background-color: #42677b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            color: #42677b;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>CineSpace - Bilheteira</h2>
+    </header>
+
+    <div class="container">
+
+        <h1>Comprar Bilhete</h1>
+
+        <div class="evento">
+            <h3>{{ evento.nome }}</h3>
+            <p><strong>Data:</strong> {{ evento.data }}</p>
+            <p><strong>Local:</strong> {{ evento.local }}</p>
+            <p><strong>Preço:</strong> {{ evento.preco_geral }} €</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('vendas.comprar', id=evento.id) }}">
+
+            <label>Tipo de bilhete</label>
+
+            <select name="tipo_bilhete" required>
+                <option value="inteira">Bilhete inteiro</option>
+                <option value="reduzida">Bilhete reduzido</option>
+            </select>
+
+            <label>Quantidade</label>
+
+            <input type="number" name="quantidade"
+                   min="1" max="10" value="1" required>
+
+            <button type="submit">
+                Comprar bilhete
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('home.index') }}">Voltar aos eventos</a>
+
+    </div>
+
+</body>
+</html>

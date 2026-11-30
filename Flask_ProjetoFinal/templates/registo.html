@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Câmara Municipal - Registo</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <div class="jumbotron text-center">
+        <h1>Eventos da Câmara Municipal</h1>
+        <p>Visitante</p>
+        <a href="/">Início</a> |
+        <a href="/eventos/">Eventos</a> |
+        <a href="/clientes/">Clientes</a> |
+        <a href="/vendas/">Vendas</a> |
+        <a href="/login">Login</a> |
+        <a href="/registo">Registo</a>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-4 col-sm-offset-4">
+                <h3>Registo</h3>
+                <form method="POST" action="/registo">
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" class="form-control" name="nome" placeholder="Nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="text" class="form-control" name="telefone" placeholder="Telefone">
+                    </div>
+                    <div class="form-group">
+                        <label>Documento de Identificação</label>
+                        <input type="text" class="form-control" name="documento_identificacao" placeholder="CC / NIF">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Registar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
